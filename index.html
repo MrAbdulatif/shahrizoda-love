@@ -1,154 +1,131 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#170d20" />
-  <title>Shahrizoda, bir savolim bor… ❤️</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-    :root { --pink:#ff83ad; --rose:#ffb5ca; --cream:#fff2ed; --night:#170d20; }
-    * { box-sizing:border-box; }
-    html,body { margin:0; min-height:100%; }
-    body {
-      min-height:100svh; overflow:hidden; color:var(--cream);
-      font-family:Manrope,system-ui,sans-serif;
-      background:
-        radial-gradient(ellipse at 18% 18%,rgba(153,67,116,.28),transparent 38%),
-        radial-gradient(ellipse at 85% 80%,rgba(93,45,115,.34),transparent 40%),
-        linear-gradient(135deg,#100a18,#241027 52%,#160d20);
-      display:grid; place-items:center; padding:22px;
-    }
-    body:before,body:after { content:""; position:fixed; width:320px;height:320px;border-radius:50%;filter:blur(90px);opacity:.22;pointer-events:none; }
-    body:before { background:#e64f8a;top:-150px;right:-100px; }
-    body:after { background:#8c5ad2;bottom:-180px;left:-100px; }
-    .stars { position:fixed;inset:0;pointer-events:none;overflow:hidden; }
-    .star { position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe2ef;opacity:.45;animation:twinkle 3s ease-in-out infinite alternate; }
-    @keyframes twinkle { to { opacity:1; transform:scale(1.8); } }
-    .card {
-      position:relative; z-index:2; width:min(100%,540px); min-height:590px;
-      padding:clamp(28px,7vw,54px) clamp(22px,7vw,56px);
-      display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-      border:1px solid rgba(255,220,235,.2);border-radius:30px;
-      background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035));
-      box-shadow:0 28px 90px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.14);
-      backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
-    }
-    .eyebrow { color:#ffc2d6;letter-spacing:.24em;text-transform:uppercase;font-size:10px;font-weight:800;margin:0 0 20px; }
-    .bear { font-size:76px;line-height:1;margin-bottom:22px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.22));animation:bob 3s ease-in-out infinite; }
-    @keyframes bob { 50% { transform:translateY(-8px) rotate(2deg); } }
-    h1 { font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(39px,9vw,58px);line-height:.98;font-weight:600;margin:0 0 18px;color:#fff2f5; }
-    h1 span { color:var(--pink);font-style:italic; }
-    .message { max-width:370px;color:rgba(255,239,245,.78);font-size:14px;line-height:1.9;margin:0 0 30px; }
-    .question { font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(25px,6vw,32px);color:#ffe1eb;margin:0 0 28px; }
-    .buttons { width:100%;display:flex;align-items:center;justify-content:center;gap:14px;min-height:58px;position:relative; }
-    button { border:0;cursor:pointer;font:800 13px Manrope,sans-serif;letter-spacing:.03em;border-radius:999px;padding:16px 31px;transition:transform .22s,box-shadow .22s,background .22s; }
-    button:focus-visible { outline:3px solid white;outline-offset:4px; }
-    #yes { color:#381222;background:linear-gradient(135deg,#ffd4e2,#ff8fb4);box-shadow:0 10px 28px rgba(255,111,159,.3); }
-    #yes:hover { transform:translateY(-3px) scale(1.04);box-shadow:0 15px 35px rgba(255,111,159,.42); }
-    #no { color:#ffe6ef;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2); }
-    #no:hover { background:rgba(255,255,255,.15); }
-    .hint { min-height:24px;margin:19px 0 0;color:#ffc0d5;font-size:12px;letter-spacing:.02em; }
-    .signature { margin-top:32px;color:rgba(255,224,235,.5);font-size:10px;letter-spacing:.2em;text-transform:uppercase; }
-    .footer-heart { color:#ff83ad; }
-    .hidden { display:none !important; }
-    .success { animation:appear .9s cubic-bezier(.2,.8,.2,1) both; }
-    @keyframes appear { from { opacity:0;transform:translateY(22px) scale(.96); } to { opacity:1;transform:translateY(0) scale(1); } }
-    .success h1 { font-size:clamp(48px,11vw,70px); }
-    .success .bear { font-size:90px;animation:heartBeat 1.15s ease-in-out infinite; }
-    @keyframes heartBeat { 0%,100%{transform:scale(1)} 15%{transform:scale(1.12)} 30%{transform:scale(1)} 45%{transform:scale(1.08)} }
-    .success .message { font-size:15px; }
-    .sparkle { position:fixed;z-index:5;pointer-events:none;animation:floatUp var(--dur,3s) ease-out forwards; }
-    @keyframes floatUp { 0%{opacity:0;transform:translate(0,0) scale(.5) rotate(0)} 15%{opacity:1} 100%{opacity:0;transform:translate(var(--dx),-105vh) scale(1.25) rotate(35deg)} }
-    .burst { position:fixed;left:50%;top:50%;z-index:6;pointer-events:none;font-size:25px;animation:burst 1.7s ease-out forwards; }
-    @keyframes burst { from{opacity:1;transform:translate(-50%,-50%) scale(.4)} to{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.6) rotate(35deg)} }
-    @media(max-width:420px) { .card{min-height:560px;border-radius:25px}.buttons{gap:9px}button{padding:15px 24px} }
-    @media(prefers-reduced-motion:reduce) { *,*:before,*:after{animation-duration:.01ms !important;transition-duration:.01ms !important} }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe5ed">
+<title>Shahrizoda uchun 💗</title>
+<style>
+:root{--pink:#ff6f9d;--deep:#d93670;--cream:#fff9f5;--ink:#633747}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);
+background:radial-gradient(circle at 15% 10%,#fff 0 2px,transparent 3px),linear-gradient(145deg,#ffe6ee,#fff2e8 55%,#fbd5e5);
+overflow-x:hidden}
+main{width:min(720px,94%);margin:28px auto 50px;position:relative}
+.card{background:rgba(255,250,248,.92);border:1px solid #fff;border-radius:28px;padding:clamp(18px,4vw,34px);box-shadow:0 18px 55px #b94c7026;text-align:center;position:relative;overflow:hidden}
+.topline{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#c45c7e}
+h1{font-family:Georgia,serif;font-size:clamp(2.2rem,8vw,4rem);line-height:1.05;margin:10px 0;color:#bd3e70}
+.subtitle{font-size:1.05rem;line-height:1.65;margin:12px auto;max-width:520px}
+.bear{font-size:clamp(5rem,18vw,8rem);display:inline-block;filter:drop-shadow(0 8px 5px #b45c6730);animation:bob 2.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(3deg)}}
+.heart{display:inline-block;color:#f04d83;animation:pulse 1.1s infinite}
+@keyframes pulse{50%{transform:scale(1.25)}}
+.section{margin:24px 0 0;text-align:left}
+.section h2{font-size:1rem;margin:0 0 10px;color:#a83c66}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
+.choice{border:2px solid #f4c5d4;background:#fff8f8;border-radius:17px;padding:13px 9px;color:var(--ink);font:inherit;cursor:pointer;transition:.2s}
+.choice .emoji{display:block;font-size:1.8rem;margin-bottom:5px}
+.choice.selected{border-color:var(--pink);background:#ffe3ec;box-shadow:0 0 0 3px #ff9fbd25;transform:translateY(-2px)}
+input{width:100%;border:2px solid #f2c5d3;border-radius:13px;padding:12px;font:inherit;color:var(--ink);background:#fff}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:.9rem;font-weight:650;margin-bottom:7px}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+button.primary,button.secondary{border:0;border-radius:999px;padding:14px 25px;font:700 1rem inherit;cursor:pointer}
+.primary{background:linear-gradient(100deg,#ff6795,#e83f7a);color:white;box-shadow:0 8px 20px #ed5b8b55}
+.secondary{background:#fff0f4;color:#a94a6b;border:1px solid #f4c5d4!important}
+.note{font-size:.83rem;color:#966b7a;margin-top:18px}
+#reply{display:none;margin-top:22px;padding:18px;border-radius:18px;background:#ffe7ef;line-height:1.6}
+.float{position:fixed;bottom:-35px;pointer-events:none;z-index:0;animation:rise linear forwards;opacity:.75}
+@keyframes rise{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+footer{text-align:center;margin-top:15px;color:#9a7180;font-size:.82rem}
+@media(max-width:480px){.fields{grid-template-columns:1fr}.card{padding:20px 16px}}
+</style>
 </head>
 <body>
-  <div class="stars" id="stars"></div>
-  <main class="card" id="card">
-    <p class="eyebrow">a little question, from the heart</p>
-    <div class="bear" aria-hidden="true">🧸</div>
-    <h1>Shahrizoda,<br><span>bir savolim bor…</span></h1>
-    <p class="message">Ba’zi insonlar hayotimizga kelib, oddiy kunlarni ham go‘zal xotiraga aylantiradi. Sen ham men uchun shunday insonsan. 💗</p>
-    <p class="question">Men bilan uchrashuvga borasanmi?</p>
-    <div class="buttons" id="buttons">
-      <button id="yes" type="button">HA, ALBATTA 💖</button>
-      <button id="no" type="button">YO‘Q</button>
-    </div>
-    <p class="hint" id="hint" aria-live="polite"></p>
-    <div class="signature">with love <span class="footer-heart">♥</span> Abdulatif</div>
-  </main>
-  <script>
-    const stars = document.getElementById('stars');
-    for (let i=0;i<65;i++) {
-      const s=document.createElement('i'); s.className='star';
-      s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*100+'%';
-      s.style.animationDelay=(Math.random()*4)+'s'; s.style.opacity=(.15+Math.random()*.5);
-      stars.appendChild(s);
-    }
-    const no=document.getElementById('no'), yes=document.getElementById('yes');
-    const hint=document.getElementById('hint'), card=document.getElementById('card');
-    let noClicks=0;
-    const messages=['Yana bir bor urinib ko‘ring 😊','Balki fikringizni o‘zgartirarsiz? 🥺','Iltimos, yana bir o‘ylab ko‘ring 💗','Bu tugma biroz uyatchan ekan 🙈'];
-    function moveNo() {
-      noClicks++;
-      hint.textContent = messages[Math.min(noClicks-1,messages.length-1)];
-      if (noClicks===1) return;
-      no.style.position='fixed';
-      no.style.zIndex='10';
-      const margin=18, w=no.offsetWidth, h=no.offsetHeight;
-      const positions=[
-        [margin, margin+20],
-        [innerWidth-w-margin, margin+20],
-        [margin, innerHeight-h-margin-20],
-        [innerWidth-w-margin, innerHeight-h-margin-20],
-        [innerWidth/2-w/2, margin+20],
-        [innerWidth/2-w/2, innerHeight-h-margin-20]
-      ];
-      const p=positions[(noClicks-2)%positions.length];
-      no.style.left=Math.max(margin,Math.min(innerWidth-w-margin,p[0]))+'px';
-      no.style.top=Math.max(margin,Math.min(innerHeight-h-margin,p[1]))+'px';
-      no.style.transform='rotate('+(Math.random()*14-7)+'deg)';
-    }
-    no.addEventListener('click',moveNo);
-    function burstHearts() {
-      const symbols=['💗','💖','💕','❤️','✨','🌸'];
-      for(let i=0;i<34;i++){
-        const el=document.createElement('span'); el.className='burst';
-        el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-        const angle=Math.random()*Math.PI*2, distance=100+Math.random()*260;
-        el.style.setProperty('--x',Math.cos(angle)*distance+'px');
-        el.style.setProperty('--y',Math.sin(angle)*distance+'px');
-        document.body.appendChild(el); setTimeout(()=>el.remove(),1800);
-      }
-    }
-    function floatingHearts() {
-      const symbols=['♥','♡','💗','✨','🌸'];
-      const el=document.createElement('span'); el.className='sparkle';
-      el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-      el.style.left=Math.random()*100+'vw'; el.style.top=(75+Math.random()*25)+'vh';
-      el.style.fontSize=(15+Math.random()*24)+'px';
-      el.style.setProperty('--dx',(Math.random()*160-80)+'px');
-      el.style.setProperty('--dur',(3+Math.random()*3)+'s');
-      document.body.appendChild(el); setTimeout(()=>el.remove(),6200);
-    }
-    yes.addEventListener('click',()=>{
-      no.classList.add('hidden');
-      card.classList.add('success');
-      card.innerHTML=`
-        <p class="eyebrow">my heart is smiling</p>
-        <div class="bear" aria-hidden="true">🧸💗</div>
-        <h1>Yeeee!<br><span>Bu eng go‘zal javob!</span></h1>
-        <p class="message">Shahrizoda, bu kunimiz unutilmas xotiralardan biri bo‘lsin. Senga tabassum ulashish va birga chiroyli lahzalar yaratish niyatidaman. ❤️</p>
-        <p class="question">Uchrashuvimizni intiqlik bilan kutaman…</p>
-        <div class="signature">forever grateful <span class="footer-heart">♥</span> Abdulatif</div>`;
-      burstHearts();
-      for(let i=0;i<18;i++) setTimeout(floatingHearts,i*180);
-      setInterval(floatingHearts,650);
-    });
-  </script>
+<main>
+ <div class="card">
+  <div class="topline">Senga atalgan kichik syurpriz</div>
+  <div class="bear" aria-label="Ayiqcha">🧸</div>
+  <div class="heart">♥ ♥ ♥</div>
+  <h1>Shahrizoda</h1>
+  <p class="subtitle">Senga bir taklifim bor...<br><strong>Men bilan yoqimli uchrashuvga borasanmi?</strong> 💗</p>
+  <p class="subtitle">Bir piyola ichimlik, shirin suhbat va chiroyli xotiralar. Taklifnoma faqat sen uchun!</p>
+
+  <div class="section">
+   <h2>☕ Nima ichamiz?</h2>
+   <div class="choices" data-group="drink">
+    <button class="choice selected" data-value="Coffee"><span class="emoji">☕</span>Coffee</button>
+    <button class="choice" data-value="Choy"><span class="emoji">🍵</span>Choy</button>
+   </div>
+  </div>
+  <div class="section">
+   <h2>🍰 Shirinlikdan-chi?</h2>
+   <div class="choices" data-group="sweet">
+    <button class="choice selected" data-value="Tort"><span class="emoji">🍰</span>Tort</button>
+    <button class="choice" data-value="Makaron"><span class="emoji">🍬</span>Makaron</button>
+    <button class="choice" data-value="Shokolad"><span class="emoji">🍫</span>Shokolad</button>
+    <button class="choice" data-value="O‘zing tanla"><span class="emoji">🎁</span>Syurpriz</button>
+   </div>
+  </div>
+  <div class="section">
+   <h2>📍 Qayerda uchrashamiz?</h2>
+   <div class="choices" data-group="place">
+    <button class="choice selected" data-value="Shinam kafe"><span class="emoji">🏡</span>Shinam kafe</button>
+    <button class="choice" data-value="Sayr qilish"><span class="emoji">🌷</span>Sayr</button>
+    <button class="choice" data-value="Joyni birga tanlaymiz"><span class="emoji">💌</span>Birga tanlaymiz</button>
+   </div>
+  </div>
+  <div class="section">
+   <h2>🗓 Qaysi kun va soat qulay?</h2>
+   <div class="fields">
+    <div><label for="date">Sana</label><input id="date" type="date"></div>
+    <div><label for="time">Vaqt</label><input id="time" type="time" value="18:00"></div>
+   </div>
+  </div>
+  <div class="actions">
+   <button class="primary" id="yes">Ha, albatta! 💖</button>
+   <button class="secondary" id="maybe">Keyinroq javob beraman 🌸</button>
+  </div>
+  <div id="reply" role="status" aria-live="polite"></div>
+  <p class="note">Hurmat bilan, Abdulatifdan ❤️</p>
+ </div>
+ <footer>Har bir chiroyli uchrashuv samimiy tabassumdan boshlanadi.</footer>
+</main>
+<script>
+const selections={drink:"Coffee",sweet:"Tort",place:"Shinam kafe"};
+document.querySelectorAll(".choices").forEach(group=>{
+ group.querySelectorAll(".choice").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+   group.querySelectorAll(".choice").forEach(b=>b.classList.remove("selected"));
+   btn.classList.add("selected");
+   selections[group.dataset.group]=btn.dataset.value;
+  });
+ });
+});
+const dateInput=document.getElementById("date");
+const today=new Date(); today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
+dateInput.min=today.toISOString().slice(0,10);
+document.getElementById("yes").addEventListener("click",()=>{
+ const date=dateInput.value?new Date(dateInput.value+"T00:00:00").toLocaleDateString("uz-UZ",{day:"numeric",month:"long",year:"numeric"}):"Sanani birga kelishamiz";
+ const time=document.getElementById("time").value||"Vaqtni birga kelishamiz";
+ const box=document.getElementById("reply");
+ box.innerHTML=`<div style="font-size:2rem">🥰💐💗</div><strong>Yashsh! Taklifimni qabul qilganingdan xursandman, Shahrizoda!</strong><br>
+ Tanlovlaring: ${selections.drink}, ${selections.sweet}, ${selections.place}.<br>
+ Sana: ${date}<br>Vaqt: ${time}<br><br><em>Qolganini birga kelishib olamiz. — Abdulatif</em>`;
+ box.style.display="block"; box.scrollIntoView({behavior:"smooth",block:"center"});
+ for(let i=0;i<22;i++) heart();
+});
+document.getElementById("maybe").addEventListener("click",()=>{
+ const box=document.getElementById("reply");
+ box.innerHTML="Albatta, Shahrizoda 🌷 Shoshilma, qachon tayyor bo‘lsang, javob berishing mumkin. 💗";
+ box.style.display="block"; box.scrollIntoView({behavior:"smooth",block:"center"});
+});
+function heart(){
+ const el=document.createElement("span");el.className="float";el.textContent=["💗","💕","♥","🌸"][Math.floor(Math.random()*4)];
+ el.style.left=Math.random()*100+"vw";el.style.fontSize=(18+Math.random()*22)+"px";el.style.animationDuration=(4+Math.random()*4)+"s";
+ document.body.appendChild(el);setTimeout(()=>el.remove(),8500);
+}
+setInterval(heart,850);
+</script>
 </body>
 </html>
